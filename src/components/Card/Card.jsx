@@ -2,13 +2,15 @@ import "./Card.scss";
 
 export const Card = (props) => {
   const { name, origin, image, location, status, species } = props;
+  const statusKey = status.toLowerCase();
 
-  const statusClass =
-    status.toLowerCase() === "alive"
-      ? "status__icon--alive"
-      : status.toLowerCase() === "dead"
-        ? "status__icon--dead"
-        : "status__icon--unknown";
+  const STATUS_MAP = {
+    alive: "status__icon--alive",
+    dead: "status__icon--dead",
+    unknown: "status__icon--unknown",
+  };
+
+  const statusClass = STATUS_MAP[statusKey] || STATUS_MAP.unknown;
 
   return (
     <article className="card">
